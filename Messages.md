@@ -29,7 +29,7 @@ message.with(text);
 ###### Rich text elements
 ````
 withColor(Color) - this allows you to assign a color to the text.
-withLink(String url) - this applies a url link to the text.
+withLink(String) - this applies a url link to the text.
 withBold() - this makes the text bold.
 withItalic() - this makes the text italic.
 withBlink() - this appears to make the text flash from visible to invisible with a delay of around half a second.

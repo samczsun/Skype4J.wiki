@@ -1,7 +1,7 @@
 Skype4J has a powerful message formatting API, which breaks the limits of what you can do in the Skype client.
 
 ### Some useful information before you continue with this page:
-* The 'chat' variable refers to a variable of [Chat.java](https://github.com/samczsun/Skype4J/blob/master/src/main/java/com/samczsun/skype4j/chat/Chat.java)
+* The 'chat' variable refers to an instance of [Chat](https://github.com/samczsun/Skype4J/blob/master/src/main/java/com/samczsun/skype4j/chat/Chat.java)
 
 ### Sending a message
 To send a message, you should use `Chat#sendMessage(yourMessage)`

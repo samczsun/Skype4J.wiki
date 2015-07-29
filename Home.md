@@ -19,5 +19,5 @@ chat.sendMessage(message);
 ```
 Full formatting documentation: https://github.com/samczsun/Skype4J/wiki/Formatting
 
-### Debugging
+## Debugging
 Please see these [debugging steps](http://coming.soon) before you submit an issue or ask for help with the API.

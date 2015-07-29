@@ -8,3 +8,7 @@ Issues & feature suggestions belong in the [issue tracker](https://github.com/sa
 
 ### Receiving messages
 This is what you'll want to be doing if you are hoping to develop any sort of Skype bot.
+
+### Sending messages
+To send a simple plan text message, you can use `chat.sendMessage(Message.create().with(Text.plain("message"))`.
+Full chat message documentation coming soon.

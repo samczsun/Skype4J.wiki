@@ -17,7 +17,7 @@ To send a simple plan text message, you can use
 Message message = Message.create().with(Text.plain("message"));
 chat.sendMessage(message);
 ```
-Full formatting documentation: https://github.com/samczsun/Skype4J/wiki/Formatting
+Full formatting documentation: https://github.com/samczsun/Skype4J/wiki/Messages
 
 ## Debugging
 Please see these [debugging steps](http://coming.soon) before you submit an issue or ask for help with the API.

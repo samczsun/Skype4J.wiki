@@ -19,8 +19,9 @@ message.with(text);
 ##### Rich text messages
 `````
 Message message = Message.create();
-Text text = Text.rich().withColor(Color.RED).withBlink();
+Text text = Text.rich();
 text.plain("your rich text");
+text.withColor(Color.RED).withBlink()
 message.with(text);
 `````
 

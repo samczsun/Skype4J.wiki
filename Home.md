@@ -70,3 +70,5 @@ skype.getEventDispatcher().registerListener(new Listener() {
 ### Advanced Usage
 
 For more advanced features, feel free to explore around. You'll find lots of cool things you can do with Chats, Contacts, and more.
+
+You may find the [JavaDocs](https://samczsun.github.io/Skype4J/) helpful

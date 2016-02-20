@@ -1,23 +1,72 @@
-Issues & feature suggestions belong in the [issue tracker](https://github.com/samczsun/Skype4J/issues).
+## Basic Usage
 
-## Quick setup guide
-1. Follow the steps in the [readme file](https://github.com/samczsun/Skype4J/blob/master/README.md). Using maven is almost essential to use this project whilst it is still in heavy development (use it anyway).
-2. Create a main class and include the login code. Click [here](https://gist.github.com/samczsun/507ad7f91bc11cb5d487) to see an example.
-3. Call the login method when your program starts for it to login to Skype.
-4. Once you are done with your session, make sure you use `Skype#logout`!
+### Logging into a regular account
 
-## Basic API usage
-#### Receiving messages
-This is what you'll want to be doing if you are hoping to develop any sort of Skype bot.
-// TODO
-
-#### Sending messages
-To send a simple plan text message, you can use 
-````
-Message message = Message.create().with(Text.plain("message"));
-chat.sendMessage(message);
+```java
+Skype skype = new SkypeBuilder(username, password).withAllResources().withExceptionHandler((errorSource, throwable, willShutdown) -> {
+  System.out.println("Error: " + errorSource + " " + throwable + " " + willShutdown);
+});.build();
+skype.login();
+skype.subscribe();
+// Do things
+skype.logout();
 ```
-Full formatting documentation: https://github.com/samczsun/Skype4J/wiki/Messages
 
-## Debugging
-Please see these [debugging steps](http://coming.soon) before you submit an issue or ask for help with the API.
+### Logging into a guest account
+
+```java
+Skype skype = new SkypeBuilder(username).withAllResources().withChat("19:chatid@thread.skype").withExceptionHandler((errorSource, throwable, willShutdown) -> {
+  System.out.println("Error: " + errorSource + " " + throwable + " " + willShutdown);
+});.build();
+skype.login();
+skype.subscribe();
+// Do things
+skype.logout();
+```
+
+### Setting visibility
+
+```java
+Skype skype = ...;
+skype.setVisibility(Visibility.ONLINE);
+```
+
+### Loading a Chat
+
+Chats are not loaded until they are needed (eg a message was sent in the chat). If you want to use a chat then you may need to load it first.
+
+```java
+Skype skype = ...;
+Chat chat = skype.loadChat("19:chatid@thread.skype");
+```
+
+If you are lazy, you can always use Skype#getOrLoadChat
+
+```java
+Skype skype = ...;
+Chat chat = skype.getOrLoadChat("19:chatid@thread.skype");
+```
+
+### Sending a message
+
+Messages can contain 'plain' text if the text has no formatting, or 'rich' text if it does. If you want to specify your own HTML you can use Text.raw(String)
+
+```java
+Chat chat = ...;
+chat.sendMessage(Message.create().with(Text.plain("Hello. This will be ")).with(Text.rich("bold").withBold()));
+```
+
+### Events
+
+The event queue will begin once you have subscribed to Skype. You may listen to events by registering a Listener.
+
+```java
+Skype skype = ...;
+skype.getEventDispatcher().registerListener(new Listener() {
+
+});
+```
+
+### Advanced Usage
+
+For more advanced features, feel free to explore around. You'll find lots of cool things you can do with Chats, Contacts, and more.

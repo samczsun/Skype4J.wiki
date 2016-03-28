@@ -1,6 +1,6 @@
-## Skype4J is licensed under GPLv3.
+## Skype4J is licensed under Apache Version 2.0
 
-Here's an overview of what GPLv3 means:
-![GPLv3 tl;dr](https://lh4.googleusercontent.com/nRjZXhE0CHRKvvws7ZVXbnubVW4Jg77Kti0EpyOmKZ7IuZkpkRlPf-WsmGtgDsI0xBmPlAolej79Ctk=w1342-h533-rw)
+Here's an overview of what Apache Version 2.0 means:
+[Apache v2.0 tl;dr](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0)#summary)
 
-Please see the full details [here](https://tldrlegal.com/license/gnu-general-public-license-v3-(gpl-3))
+Please see the full details [here](https://tldrlegal.com/license/apache-license-2.0-(apache-2.0)#fulltext)

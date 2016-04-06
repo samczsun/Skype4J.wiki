@@ -5,7 +5,7 @@
 ```java
 Skype skype = new SkypeBuilder(username, password).withAllResources().withExceptionHandler((errorSource, throwable, willShutdown) -> {
   System.out.println("Error: " + errorSource + " " + throwable + " " + willShutdown);
-});.build();
+}).build();
 skype.login();
 skype.subscribe();
 // Do things
